@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">GitHub Finder</h2>
+    
+    <input type="text" id="searchInput" placeholder="Type GitHub username here..." 
+           class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2">
+    
+    <div id="controls" class="hidden flex gap-2 mb-4">
+      <select id="langFilter" class="w-1/2 p-2 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="all">All Languages</option>
+      </select>
+      <select id="starSort" class="w-1/2 p-2 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <option value="default">Default Order</option>
+        <option value="stars-desc">Most Stars ⭐</option>
+      </select>
+    </div>
+
+    <div id="loading" hidden class="text-blue-600 font-semibold my-2 animate-pulse">
+      Loading Data...
+    </div>
+    
+    <div id="errorBox" class="hidden bg-red-500 text-white p-3 rounded-md my-2 text-sm font-medium"></div>
+    
+    <div id="profileCard" class="hidden bg-gray-50 border border-gray-200 p-4 rounded-lg"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
